@@ -504,7 +504,7 @@ function showResultLocal(){
   $('r-stat').innerHTML=`<div>1P 分數</div><div>${a.score}</div><div>2P 分數</div><div>${b.score}</div><div>1P 消除行數</div><div>${a.lines}</div><div>2P 消除行數</div><div>${b.lines}</div><div>1P 送出垃圾行</div><div>${a.sent}</div><div>2P 送出垃圾行</div><div>${b.sent}</div><div>對戰時間</div><div>${fmtT(a.time)}</div>`;
   $('r-msg').textContent='';$('r-again').textContent='再來一局';$('r-again').disabled=false;$('r-menu').textContent='回到主選單';show('s-result');
 }
-function fillQueue(){while(G.queue.length<8){if(!G.bag.length){G.bag=[1,2,3,4,5,6,7];for(let i=6;i>0;i--){const j=Math.floor(G.rng()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]];}}G.queue.push(G.bag.pop());G.oddN=(G.oddN||0)+1;if(G.odd&&G.oddN%2===0){let o;do{o=ODD[Math.floor(G.rng()*ODD.length)];}while(o===G.lastOdd);G.lastOdd=o;G.queue.push(o);}}}
+function fillQueue(){while(G.queue.length<8){if(!G.bag.length){G.bag=[1,2,3,4,5,6,7];for(let i=6;i>0;i--){const j=Math.floor(G.rng()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]];}}G.queue.push(G.bag.pop());G.oddN=(G.oddN||0)+1;if(G.odd&&G.oddN%5===0){let o;do{o=ODD[Math.floor(G.rng()*ODD.length)];}while(o===G.lastOdd);G.lastOdd=o;G.queue.push(o);}}}
 function takeNext(){const k=G.queue.shift();fillQueue();return k;}
 const mat=p=>SH[p.k][p.r];
 function pcells(p,dx=0,dy=0,r=p.r){const m=SH[p.k][r],out=[];for(let i=0;i<m.length;i++)for(let j=0;j<m.length;j++)if(m[i][j])out.push([p.x+j+dx,p.y+i+dy]);return out;}
