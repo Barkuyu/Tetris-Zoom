@@ -370,7 +370,7 @@ const AU={ctx:null,sfx:null,bgm:null,nbuf:null,on:false,i:0,loopT:0,rate:1,timer
   const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.sfx=this.ctx.createGain();this.bgm=this.ctx.createGain();
   const comp=this.ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=8;this.sfx.connect(comp);this.bgm.connect(comp);comp.connect(this.ctx.destination);
   const n=this.ctx.createBuffer(1,this.ctx.sampleRate,this.ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nbuf=n;this.vol();}catch(e){}},
- vol(){if(!this.ctx)return;this.sfx.gain.value=S.sfx/100;this.bgm.gain.value=S.bgm/100;},
+ vol(){MUS.vol();if(!this.ctx)return;this.sfx.gain.value=S.sfx/100;this.bgm.gain.value=S.bgm/100;},
  tone(f,d,type,v,f2,delay,dest){if(!this.ctx)return;const t=this.ctx.currentTime+Math.max(0,delay||0);const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||this.sfx);o.start(t);o.stop(t+d+.03);},
  noise(d,v,lp,delay){if(!this.ctx)return;const t=this.ctx.currentTime+(delay||0);const s=this.ctx.createBufferSource();s.buffer=this.nbuf;const f=this.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=lp||800;const g=this.ctx.createGain();g.gain.setValueAtTime(v||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(this.sfx);s.start(t);s.stop(t+d+.02);},
@@ -438,8 +438,8 @@ const AU={ctx:null,sfx:null,bgm:null,nbuf:null,on:false,i:0,loopT:0,rate:1,timer
   case 'off':this.chime(86,0,.14,.18);this.chime(79,.07,.14,.22);break;
   case 'tick':this.chime(pent(Math.floor((a||0)*9)),0,.11,.14);break;
  }},
- startBGM(){if(!this.ctx||this.on)return;this.on=true;this.i=0;this.rate=1;this.loopT=this.ctx.currentTime+.1;clearInterval(this.timer);this.timer=setInterval(()=>this.sched(),80);},
- stopBGM(){this.on=false;clearInterval(this.timer);},
+ startBGM(){if(MUS.ok!==false){MUS.start();return;}if(!this.ctx||this.on)return;this.on=true;this.i=0;this.rate=1;this.loopT=this.ctx.currentTime+.1;clearInterval(this.timer);this.timer=setInterval(()=>this.sched(),80);},
+ stopBGM(){if(MUS.ok!==false)return;this.on=false;clearInterval(this.timer);},
  sched(){if(!this.on||!this.ctx)return;const c=this.ctx;for(let n=0;n<60;n++){const e=EV[this.i],spb=60/(140*this.rate),t=this.loopT+e.b*spb;if(t>c.currentTime+.3)break;
   if(t>=c.currentTime-.02)this.tone(mtof(e.m),e.l*spb*.9,e.v==='l'?'square':'triangle',e.v==='l'?.05:.1,null,t-c.currentTime,this.bgm);
   this.i++;if(this.i>=EV.length){this.i=0;this.loopT+=32*spb;this.rate=(typeof G!=='undefined'&&G)?Math.min(1.5,1+(G.level-1)*.03):1;}}}
@@ -1302,6 +1302,18 @@ document.addEventListener('click',e=>{
 let lastTick=0;
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.type==='range'){const now=performance.now();if(now-lastTick<70)return;lastTick=now;AU.init();AU.play('tick',(t.value-t.min)/(t.max-t.min));}});
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
+/* ===== 背景音樂:bgm.m4a,一開啟就播,播完自動循環;找不到檔案時退回內建合成配樂 ===== */
+const MUS={el:null,ok:null,
+  init(){if(this.el)return;try{const a=new Audio('bgm.m4a');a.loop=true;a.preload='auto';a.setAttribute('playsinline','');
+    a.addEventListener('playing',()=>{this.ok=true;});
+    a.addEventListener('error',()=>{if(this.ok!==true){this.ok=false;if(G&&(G.state==='play'||G.state==='clearing'))AU.startBGM();}});
+    this.el=a;this.vol();}catch(e){this.ok=false;}},
+  vol(){if(this.el)this.el.volume=Math.max(0,Math.min(1,S.bgm/100));},
+  start(){this.init();if(!this.el||this.ok===false)return;this.vol();const p=this.el.play();if(p&&p.catch)p.catch(()=>{});}
+};
+MUS.start();   // 瀏覽器若擋自動播放,就在第一次點擊/按鍵時開始
+['pointerdown','keydown','touchend','click'].forEach(ev=>addEventListener(ev,()=>{if(MUS.ok===false)return;if(!MUS.el||MUS.el.paused)MUS.start();},true));
+document.addEventListener('visibilitychange',()=>{if(!MUS.el||MUS.ok===false)return;if(document.hidden){MUS.resume=!MUS.el.paused;MUS.el.pause();}else if(MUS.resume){MUS.resume=false;MUS.start();}});
 applyDevice();
 buildSettings();
 requestAnimationFrame(frame);
