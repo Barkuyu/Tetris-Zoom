@@ -111,6 +111,7 @@ body.mobile .row label{width:230px}
 .kofont{font-family:'Fredoka','Baloo 2','Arial Rounded MT Bold','Hiragino Maru Gothic ProN','Yuanti TC','Varela Round',sans-serif;font-weight:700;color:#fff36b;letter-spacing:.06em;-webkit-text-stroke:.14em #7a1d5a;paint-order:stroke fill;text-shadow:0 .08em 0 #7a1d5a,0 0 .5em rgba(255,110,170,.7)}
 .dcard.locked{opacity:.38;filter:grayscale(1);cursor:not-allowed}.dcard.locked:hover{background:rgba(30,40,100,.5);box-shadow:none}
 body.mobile .desk-only{display:none}
+#fsBtn{position:fixed;top:10px;right:10px;z-index:60;width:40px;height:40px;border-radius:10px;border:1px solid rgba(160,180,255,.45);background:rgba(10,14,40,.55);color:#dfe6ff;font-size:20px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s}#fsBtn:hover{opacity:1}body.mobile #fsBtn{display:none}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -124,6 +125,7 @@ body.mobile .desk-only{display:none}
 <div id="wrap">
 <canvas id="cv" width="1280" height="720"></canvas>
 
+<button id="fsBtn" title="全螢幕 (F)">⛶</button>
 <div class="screen on" id="s-menu" style="background:rgba(5,6,20,.08);backdrop-filter:none"><div class="menu">
   <div id="logoSpace" style="height:250px"></div>
   <div class="sub">俄羅斯方塊 · Guideline 規則</div>
@@ -952,11 +954,11 @@ function drawMe(L){
   // 粒子
   // 連消 Combo 顯示 (畫面左側空白處;空間不足時顯示在數據欄下方)
   if(G.ccAlpha>0&&G.ccShow>0){
-    const lb=L.hold.x-24,big=lb>=200,px=big?lb/2:L.hold.x+(L.hold.w||130)/2,py=big?(MOBILE?300:380):L.stats.y+4*66+70;
+    const lb=L.hold.x-24,big=lb>=200&&!L.popC,px=big?lb/2:L.hold.x+(L.hold.w||130)/2,py=big?(MOBILE?300:380):L.stats.y+4*66+70;
     const cc=G.ccShow,col=['#fff','#fff','#7dffa6','#ffe600','#ff9f1c','#ff3d4d'][Math.min(cc,5)];
     const sk=S.shake&&G.cc>=2?(G.ccShk||0)*.5+Math.min(6,cc*1.2):0,sc=1+.55*G.ccPop,fs=big?96:58;
     ctx.save();ctx.globalAlpha=G.ccAlpha;ctx.translate(px+(Math.random()-.5)*sk,py+(Math.random()-.5)*sk);ctx.scale(sc,sc);
-    if(cc>=2)boom(0,big?-4:-6,Math.min((big?112:78)+cc*4,Math.max(50,px-6)),cc,col);
+    if(cc>=2)boom(0,big?-4:-6,Math.min((big?112:78)+cc*4,Math.max(44,px-6),big?999:Math.max(44,L.me.ox-px-4)),cc,col);
     ctx.shadowColor=col;ctx.shadowBlur=14+cc*4;ctx.lineJoin='round';ctx.lineWidth=big?9:6;ctx.strokeStyle='rgba(60,10,0,.9)';ctx.font='800 '+fs+'px Orbitron,"Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.strokeText(String(cc),0,0);
     txt(String(cc),0,0,fs,cc>=2?'#fff':col,'center','800');ctx.shadowBlur=0;ctx.font='800 '+(big?24:18)+'px Orbitron,"Noto Sans TC",sans-serif';ctx.strokeText('COMBO',0,big?34:26);txt('COMBO',0,big?34:26,big?24:18,cc>=2?'#fff6c0':col,'center','800');ctx.restore();}
   for(const p of G.parts){ctx.globalAlpha=Math.max(0,Math.min(1,p.life/(p.l0||500)));ctx.fillStyle=p.c;const z=p.sz||4;ctx.fillRect(p.x,p.y,z,z);}ctx.globalAlpha=1;
@@ -1280,6 +1282,19 @@ addEventListener('pagehide',()=>releaseAllTouch());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAllTouch();clearInputs();if(G&&(LOC||AIM||G.mode!=='versus')&&G.state==='play')togglePause();}});
 addEventListener('pointerdown',()=>AU.init());
+/* ===== 電腦全螢幕:第一次點擊/按鍵自動進入;右上角按鈕或 F 鍵可切換 ===== */
+async function fsToggle(){
+  try{const el=document.documentElement;
+    if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+    else{await (el.requestFullscreen||el.webkitRequestFullscreen).call(el);}
+  }catch(e){}
+}
+let fsTried=false;
+function fsAuto(){if(MOBILE||fsTried)return;fsTried=true;if(!document.fullscreenElement&&!document.webkitFullscreenElement)fsToggle();}
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,fsAuto,true));
+$('fsBtn').onclick=e=>{fsTried=true;e.stopPropagation();fsToggle();};
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'🗗':'⛶';setTimeout(fit,100);});
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!MOBILE&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;if(capturing)return;if([S.keys,S.k1,S.k2].some(o=>o&&Object.values(o).some(v=>v===e.code||(Array.isArray(v)&&v.includes(e.code)))))return;fsTried=true;fsToggle();}});
 $('b-full').onclick=async()=>{
   AU.init();
   try{const el=document.documentElement;
