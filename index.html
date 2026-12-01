@@ -250,12 +250,12 @@ body.mobile .desk-only{display:none}
   連續消除方塊就會累積 Combo,不論一次消一排或四排都算一次,連續消除一排五次就是 5 Combo。次數會顯示在畫面左側,從 2 Combo 起畫面會震動,次數越多震動越大,消除音效也越來越激昂 (最高到五連消);中間只要有一次沒消到,Combo 就會歸零。
   <h3>本機對戰 (電腦限定)</h3>
   <table><tr><th>動作</th><th>1P</th><th>2P</th></tr>
-  <tr><td>左 / 右</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
-  <tr><td>緩降</td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td></tr>
-  <tr><td>速降</td><td><kbd>Space</kbd></td><td><kbd>數字 2</kbd></td></tr>
-  <tr><td>向左轉 / 向右轉</td><td><kbd>Q</kbd> <kbd>E</kbd></td><td><kbd>數字 1</kbd> <kbd>數字 3</kbd></td></tr>
-  <tr><td>Hold</td><td><kbd>Tab</kbd></td><td><kbd>↑</kbd></td></tr></table>
-  按鍵都可以在「設定」中修改。
+  <tr><td>左 / 右</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>數字 4</kbd> <kbd>數字 6</kbd></td></tr>
+  <tr><td>向右轉</td><td><kbd>W</kbd></td><td><kbd>數字 8</kbd></td></tr>
+  <tr><td>緩降</td><td><kbd>S</kbd></td><td><kbd>數字 5</kbd></td></tr>
+  <tr><td>Hold</td><td><kbd>Tab</kbd></td><td><kbd>↑</kbd></td></tr>
+  <tr><td>速降</td><td><kbd>CapsLock</kbd></td><td><kbd>↓</kbd></td></tr></table>
+  2P 的數字鍵請使用鍵盤右側的數字鍵盤 (NumLock 需開啟)。按鍵都可以在「設定」中修改。
   <h3>手機 / 平板觸控操作</h3>
   開啟程式時會自動判斷裝置;手機請橫放。左側為 ◀ ▶ 移動與 ▼ 軟降 (手指可在 ◀ ▶ 之間滑動切換),右側由左上到右下依序為「左旋轉」「右旋轉」「Hold」「速降」,右上角 ⏸ 暫停。按鍵大小、透明度與左右手對調可在「設定」調整。
   <h3>規則重點 (Tetris Guideline)</h3>
@@ -348,14 +348,14 @@ const KI={'01':[[0,0],[-2,0],[1,0],[-2,-1],[1,2]],'10':[[0,0],[2,0],[-1,0],[2,1]
 const K180=[[0,0],[0,-1],[1,-1],[-1,-1],[1,0],[-1,0]];
 
 /* ================= 設定 ================= */
-const DEF={das:167,arr:28,sdf:20,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
+const DEF={ver:2,das:167,arr:28,sdf:8,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
  keys:{left:['ArrowLeft'],right:['ArrowRight'],soft:['ArrowDown'],hard:['Space'],cw:['ArrowUp','KeyX'],ccw:['KeyZ','ControlLeft','ControlRight'],r180:['KeyA'],hold:['KeyC','ShiftLeft','ShiftRight'],pause:['Escape','KeyP']},
- k1:{left:['KeyA'],right:['KeyD'],soft:['KeyS'],hard:['Space'],ccw:['KeyQ'],cw:['KeyE'],hold:['Tab']},
- k2:{left:['ArrowLeft'],right:['ArrowRight'],soft:['ArrowDown'],hard:['Numpad2'],ccw:['Numpad1'],cw:['Numpad3'],hold:['ArrowUp']}};
+ k1:{left:['KeyA'],right:['KeyD'],soft:['KeyS'],hard:['CapsLock'],cw:['KeyW'],hold:['Tab']},
+ k2:{left:['Numpad4'],right:['Numpad6'],soft:['Numpad5'],hard:['ArrowDown'],cw:['Numpad8'],hold:['ArrowUp']}};
 const ACT_NAMES={left:'向左移動',right:'向右移動',soft:'緩降',hard:'速降',cw:'向右轉 (順時針)',ccw:'向左轉 (逆時針)',r180:'旋轉 180°',hold:'Hold 暫存',pause:'暫停'};
-const LOC_ACTS=['left','right','soft','hard','ccw','cw','hold'];
+const LOC_ACTS=['left','right','soft','hard','cw','hold'];
 const clone=o=>JSON.parse(JSON.stringify(o));
-function loadS(){try{const j=JSON.parse(localStorage.getItem('tetris_settings')||'{}');if(j.arr===33)j.arr=28;const d=clone(DEF);Object.assign(d,j);d.keys=Object.assign(clone(DEF.keys),j.keys||{});d.k1=Object.assign(clone(DEF.k1),j.k1||{});d.k2=Object.assign(clone(DEF.k2),j.k2||{});return d;}catch(e){return clone(DEF);}}
+function loadS(){try{const j=JSON.parse(localStorage.getItem('tetris_settings')||'{}');if(j.arr===33)j.arr=28;if((j.ver||1)<2){delete j.k1;delete j.k2;j.sdf=8;j.ver=2;}const d=clone(DEF);Object.assign(d,j);d.keys=Object.assign(clone(DEF.keys),j.keys||{});d.k1=Object.assign(clone(DEF.k1),j.k1||{});d.k2=Object.assign(clone(DEF.k2),j.k2||{});return d;}catch(e){return clone(DEF);}}
 function saveS(){try{localStorage.setItem('tetris_settings',JSON.stringify(S));}catch(e){}}
 let S=loadS();
 let BEST={};try{BEST=JSON.parse(localStorage.getItem('tetris_best')||'{}');}catch(e){}
@@ -1111,6 +1111,9 @@ $('s-reset').onclick=()=>{S=clone(DEF);saveS();buildSettings();AU.vol();};
 const GAMEKEYS=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space']);
 const isLocalKey=c=>[S.k1,S.k2].some(o=>Object.values(o).some(v=>v.includes(c)))||S.keys.pause.includes(c);
 const KB={used:false};
+let capsDownT=-1e9;
+addEventListener('keydown',e=>{if(e.code==='CapsLock')capsDownT=performance.now();},true);
+addEventListener('keyup',e=>{if(e.code==='CapsLock'&&/Mac/.test(navigator.platform)&&performance.now()-capsDownT>250&&e.isTrusted)window.dispatchEvent(new KeyboardEvent('keydown',{code:'CapsLock',key:'CapsLock'}));});   // Mac 的 CapsLock 關閉時只有 keyup,補成一次按下
 addEventListener('keydown',e=>{KB.used=true;
   if(capturing){e.preventDefault();AU.init();AU.play('on');
     if(e.code!=='Escape'){const{set,a}=capturing;const sets=set==='keys'?[S.keys]:[S.k1,S.k2];
@@ -1290,7 +1293,9 @@ async function fsToggle(){
   }catch(e){}
 }
 let fsTried=false;
-function fsAuto(){if(MOBILE||fsTried)return;fsTried=true;if(!document.fullscreenElement&&!document.webkitFullscreenElement)fsToggle();}
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+async function fsAuto(){if(MOBILE||fsTried)return;if(fsOn()){fsTried=true;return;}
+  try{const el=document.documentElement;await (el.requestFullscreen||el.webkitRequestFullscreen).call(el);fsTried=true;}catch(e){}}   // 失敗(例如按 Esc 這類不算操作的按鍵)則下一次點擊/按鍵再試
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,fsAuto,true));
 $('fsBtn').onclick=e=>{fsTried=true;e.stopPropagation();fsToggle();};
 document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'🗗':'⛶';setTimeout(fit,100);});
