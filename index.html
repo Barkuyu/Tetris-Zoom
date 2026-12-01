@@ -172,13 +172,14 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
 
 <div class="screen" id="s-ai"><div class="panel" style="width:760px">
   <h2>對戰電腦</h2>
-  <div class="sub" style="margin-bottom:10px">規則與雙人對戰相同:消行送垃圾行,先拿下 3 個 <span class="kofont">K.O.</span> 者獲勝。畫面右側可看到電腦的即時縮小盤面。</div>
+  <div class="sub" style="margin-bottom:10px">可選 K.O. 模式、40 行競速、限時挑戰三種玩法 (規則與雙人對戰相同)。畫面右側可看到電腦的即時縮小盤面。</div>
   <div class="grid2">
     <div class="dcard aicard" data-lv="1"><b>低</b><small>新手練習<br>動作慢、常常失誤</small><em>★☆☆☆</em></div>
     <div class="dcard aicard" data-lv="2"><b>中</b><small>穩定消行<br>偶爾失誤</small><em>★★☆☆</em></div>
     <div class="dcard aicard" data-lv="3"><b>高</b><small>會用 Hold、預判下一塊<br>追求 Tetris 高傷害</small><em>★★★☆</em></div>
     <div class="dcard aicard" data-lv="4"><b style="color:#ff6a5e">修羅地獄</b><small>極速出手、預判兩塊<br>專攻連消與大量垃圾行</small><em>★★★★</em></div>
   </div>
+  <div class="vmsel"><div class="vmlab">遊玩模式</div><div class="vmbtns"><button data-vm="ko">K.O. 模式</button><button data-vm="sprint">40 行競速</button><button data-vm="time">限時挑戰 · 3 分鐘</button></div><small class="vmdesc"></small></div>
   <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
   <button class="btn sec" data-back style="margin-top:12px">返回</button>
 </div></div>
@@ -310,7 +311,7 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
   <h3>雙人對戰</h3>
   消行會把「垃圾行」送給對手:Double 1 行、Triple 2 行、Tetris 4 行、T-Spin Single/Double/Triple 2/4/6 行,Back-to-Back +1,Combo 與 Perfect Clear 有額外加成。送出的攻擊會先抵銷自己累積的垃圾行。先頂到天花板的人落敗。
   <h3>雙人模式的三種玩法</h3>
-  本機對戰與連線對戰都可以選擇:<b>K.O. 模式</b> (下方詳細規則)、<b>40 行競速</b> (不互相攻擊,先消除 40 行者獲勝)、<b>限時挑戰</b> (不互相攻擊,限時 3 分鐘,時間到分數較高者獲勝,同分為平手)。連線對戰由房主決定玩哪一種。
+  本機對戰、連線對戰與對戰電腦都可以選擇:<b>K.O. 模式</b> (下方詳細規則)、<b>40 行競速</b> (不互相攻擊,先消除 40 行者獲勝)、<b>限時挑戰</b> (不互相攻擊,限時 3 分鐘,時間到分數較高者獲勝,同分為平手)。連線對戰由房主決定玩哪一種,對戰電腦由你自己選。
   <h3>K.O. 規則</h3>
   雙人對戰與電腦對戰採 <span class="kofont">3 K.O.</span> 制:當你被垃圾行頂到天花板時,畫面會出現 <span class="kofont">K.O.</span>,對手的 <span class="kofont">K.O.</span> 數 +1,你場地下方的所有垃圾行會被清除,剩下的方塊只保留最上方 4 排,其餘全部消除,遊戲繼續。先拿下 3 個 <span class="kofont">K.O.</span> 的一方獲勝;若場上完全沒有垃圾行卻頂到天花板,則直接判對手獲勝。<br>多人對戰限時 <b>10 分鐘</b>:時間到會顯示「Times Up !」並響起 4 聲鐘聲,先比較 <span class="kofont">K.O.</span> 數,K.O. 數相同再比分數,分數高者獲勝,完全相同則平手。
   <h3>對戰電腦</h3>
@@ -785,12 +786,12 @@ function aiTick(dt){
   try{aiThink(dt);update(dt);}catch(e){console.error(e);}
   AU.muted=false;AIG.held=held;AIG.dasDir=dasDir;AIG.dasT=dasT;AIG.arrT=arrT;
   G=sv.G;held=sv.held;dasDir=sv.dasDir;dasT=sv.dasT;arrT=sv.arrT;
-  if(AIEND){const e=AIEND;AIEND=null;AIG.state='over';G.cur=null;endGame(true,'',!!e.ko);}
+  if(AIEND){const e=AIEND;AIEND=null;AIG.state='over';G.cur=null;if(e.win===false)endGame(false,'',false,{win:false,draw:false,sub:'40 行競速 · 電腦先完成 40 行'});else endGame(true,'',!!e.ko);}
 }
 function syncOPP(){const g=AIG;if(!g||!OPP)return;OPP.grid=encodeG(g);OPP.pend=g.pending;OPP.score=g.score;OPP.lines=g.lines;OPP.ko=g.kos;OPP.st=g.state==='ko'?1:0;}
 function startAI(lv){
   AU.init();hideAll();LOC=false;LOCRES=null;PL=[null,null];CUR=0;wakeOn();AIM=true;AILV=lv;AIEND=null;
-  setVM('ko');const seed=(Math.random()*4294967296)>>>0,odd=!!S.odd;
+  setVM(S.vm);const seed=(Math.random()*4294967296)>>>0,odd=!!S.odd;
   HUM=mkG('versus',seed,odd);AIG=mkG('versus',seed,odd);
   AIG.held={};AIG.dasDir=0;AIG.dasT=0;AIG.arrT=0;AIG.ai={cur:null,t:0,plan:null,noHold:false};
   G=HUM;OPP={grid:'',pend:0,score:0,lines:0,ko:0,st:0,name:'電腦 · '+AI_NAMES[lv-1]};
@@ -822,6 +823,8 @@ function vsTimeUp(){
 function vsSprintDone(){   // 40 行競速:先消滿 40 行者獲勝
   const tm=fmtT(G.time);
   if(LOC){const w=CUR;localEnd(1-w);LOCRES.sub='40 行競速 · '+(w+1)+'P 先完成 40 行 ('+tm+')';return;}
+  if(AIM){if(G===AIG){G.state='over';AIEND={win:false,sprint:true};return;}
+    endGame(true,'',false,{win:true,draw:false,sub:'40 行競速 · 你先完成 40 行 ('+tm+')'});AIG.state='over';return;}
   vsSend({t:'done'});endGame(true,'',false,{win:true,draw:false,sub:'40 行競速 · 你先完成 40 行 ('+tm+')'});
 }
 function vsTupCheck(){   // 連線:等對手送來最終數據,雙方用同一組數字判定
