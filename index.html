@@ -182,10 +182,9 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
     <li>對方正在落下的方塊隨機變成其他形狀</li>
     <li>消除自己最下方 3 排 (只計算非垃圾行的分數,不會攻擊對方)</li>
     <li>自己 20 秒內,每降落 4 個方塊就落下 1 個直條 (I) 方塊</li>
-    <li>自己 30 秒內只會落下 I、O、T、雙格骨牌、2×4 大方塊</li>
-    <li>對方 30 秒內所有方塊變成黑色</li>
     <li>對方 30 秒內看不到方塊落下的位置</li>
     <li>對方 15 秒內落下的方塊無法轉向</li>
+    <li>解除自己目前的懲罰狀態 (無落點預覽、無法轉向、待變形)</li>
    </ol>
    觸發的效果會顯示在遊戲框左側。沒有開啟的一方不會出現特殊方塊,但仍會受到對方事件的影響。
   </div>
@@ -363,7 +362,7 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
   <h3>方塊種類:正常方塊 / 奇形怪狀</h3>
   所有模式開局前,每位玩家各自選擇。<b>正常方塊</b>只有 I、O、T、S、Z、J、L 七種。<b>奇形怪狀</b>所有方塊都改成金色金屬質感的奇形方塊 (共 9 種:長 L、小 L、W、雙格骨牌、5 格直條、2×4 大方塊、P、U、V),且該局積分 ×1.3 (小數無條件進位)。
   <h3>特殊方塊機制 (多人模式 / 對戰電腦)</h3>
-  雙人對戰前可各自勾選「是否開啟特殊方塊機制」,每次開戰前都會先跳出說明。開啟者每降落 3 個方塊,第 4 個是閃白光的特殊方塊;它落下時剛好消行,就隨機觸發 8 種事件之一 (對方 Hold 變 S/Z、對方方塊變形、消除自己最下 3 排、20 秒直條 I 方塊、30 秒只出 I/O/T/雙格/2×4、對方方塊全黑 30 秒、對方看不到落點 30 秒、對方 15 秒不能轉向)。效果會顯示在遊戲框左側。對戰電腦時只有你能開啟,電腦不會有特殊方塊。
+  雙人對戰前可各自勾選「是否開啟特殊方塊機制」,每次開戰前都會先跳出說明。開啟者每降落 3 個方塊,第 4 個是閃白光的特殊方塊;它落下時剛好消行,就隨機觸發 7 種事件之一 (對方 Hold 變 S/Z、對方方塊變形、消除自己最下 3 排、20 秒直條 I 方塊、對方 30 秒看不到落點、對方 15 秒不能轉向、解除自己目前的懲罰狀態)。線上對戰時,雙方都按下說明的「確定」後才會一起開始倒數。效果會顯示在遊戲框左側。對戰電腦時只有你能開啟,電腦不會有特殊方塊。
   <h3>K.O. 規則</h3>
   雙人對戰與電腦對戰採 <span class="kofont">3 K.O.</span> 制:當你被垃圾行頂到天花板時,畫面會出現 <span class="kofont">K.O.</span>,對手的 <span class="kofont">K.O.</span> 數 +1,你場地下方的所有垃圾行會被清除,剩下的方塊只保留最上方 4 排,其餘全部消除,遊戲繼續。先拿下 3 個 <span class="kofont">K.O.</span> 的一方獲勝;若場上完全沒有垃圾行卻頂到天花板,則直接判對手獲勝。<br>多人對戰限時 <b>10 分鐘</b>:時間到會顯示「Times Up !」並響起 4 聲鐘聲,先比較 <span class="kofont">K.O.</span> 數,K.O. 數相同再比分數,分數高者獲勝,完全相同則平手。
   <h3>對戰電腦</h3>
@@ -605,9 +604,7 @@ function showResultLocal(){
   $('r-msg').textContent='';$('r-again').textContent='再來一局';$('r-again').disabled=false;$('r-menu').textContent='回到主選單';show('s-result');
 }
 function fillQueue(){while(G.queue.length<8){if(!G.bag.length){const B=G.odd?ODD.slice():[1,2,3,4,5,6,7],R=G.odd?G.orng:G.rng;G.bag=B;for(let i=B.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[B[i],B[j]]=[B[j],B[i]];}}G.queue.push(G.bag.pop());}}
-const FIVE=[1,2,3,12,14];
-function spFive(){G.queue=G.queue.map(x=>FIVE.includes(x)?x:FIVE[Math.floor(Math.random()*FIVE.length)]);}
-function takeNext(){const k=G.queue.shift();fillQueue();if(fxOn('five')){spFive();return FIVE.includes(k)?k:FIVE[Math.floor(Math.random()*FIVE.length)];}return k;}
+function takeNext(){const k=G.queue.shift();fillQueue();return k;}
 const mat=p=>SH[p.k][p.r];
 function pcells(p,dx=0,dy=0,r=p.r){const m=SH[p.k][r],out=[];for(let i=0;i<m.length;i++)for(let j=0;j<m.length;j++)if(m[i][j])out.push([p.x+j+dx,p.y+i+dy]);return out;}
 function collides(p,dx=0,dy=0,r=p.r){for(const [x,y] of pcells(p,dx,dy,r)){if(x<0||x>=W||y>=H)return true;if(y>=0&&G.grid[y][x])return true;}return false;}
@@ -688,10 +685,11 @@ const KOH='<span class="kofont">K.O.</span>';
 const NM=['','SINGLE','DOUBLE','TRIPLE','TETRIS'];
 /* ===== 特殊方塊機制 ===== */
 let SPW=false;
-const SPMINE={1:'敵Hold變S/Z',2:'敵方塊變形',3:'清底3排',4:'直條來襲',5:'五種方塊',6:'敵方塊變黑',7:'敵落點消失',8:'敵禁轉向'};
-const SPHIT={1:'Hold被變S/Z',2:'方塊被變形',6:'方塊變黑',7:'落點消失',8:'禁止轉向'};
-const SPOPP={3:'敵清底3排',4:'敵直條來襲',5:'敵五種方塊'};
-const SPDUR={4:20000,5:30000,6:30000,7:30000,8:15000},SPKEY={4:'iline',5:'five',6:'black',7:'noghost',8:'norot'};
+const SPMINE={1:'敵Hold變S/Z',2:'敵方塊變形',3:'清底3排',4:'直條來襲',5:'敵落點消失',6:'敵禁轉向',7:'解除懲罰'};
+const SPHIT={1:'Hold被變S/Z',2:'方塊被變形',5:'落點消失',6:'禁止轉向'};
+const SPOPP={3:'敵清底3排',4:'敵直條來襲',7:'敵解除懲罰'};
+const SPDUR={4:20000,5:30000,6:15000},SPKEY={4:'iline',5:'noghost',6:'norot'};
+const SPSELF=e=>e===3||e===4||e===7,SPN=7;
 const fxOn=k=>!!(G&&G.fxT&&G.fxT[k]>G.time);
 function addSfx(g,txt,col,dur,key){g.sfx=(g.sfx||[]).filter(f=>!key||f.key!==key);g.sfx.push({txt,col,until:g.time+dur,dur,key});if(g.sfx.length>6)g.sfx.shift();}
 function withG(g,fn){const sv=G;G=g;try{return fn();}finally{G=sv;}}
@@ -706,9 +704,15 @@ function spApply(g,e,r){   // 對 g 套用事件;回傳 false 代表沒有效果
       return true;}
     if(e===3){spClearBottom(g);return true;}
     if(e===4){g.fxT.iline=g.time+SPDUR[4];g.iSince=0;return true;}
-    if(e===5){g.fxT.five=g.time+SPDUR[5];spFive();return true;}
+    if(e===7){return spCure(g);}
     g.fxT[SPKEY[e]]=g.time+SPDUR[e];return true;
   });
+}
+function spCure(g){   // 解除自己目前的懲罰狀態 (無落點預覽 / 無法轉向 / 待變形)
+  const had=!!(g.fxT&&(g.fxT.noghost>g.time||g.fxT.norot>g.time))||g.morph!=null;
+  if(g.fxT){delete g.fxT.noghost;delete g.fxT.norot;}g.morph=null;
+  g.sfx=(g.sfx||[]).filter(f=>f.key!=='noghost'&&f.key!=='norot');
+  return had;
 }
 function spClearBottom(g){   // 消除自身最下方 3 排;只計「非垃圾行且有方塊」的行數分數,不攻擊對方
   let n=0;for(let y=H-3;y<H;y++){const row=g.grid[y];if(!row.includes(8)&&row.some(v=>v))n++;}
@@ -718,9 +722,9 @@ function spClearBottom(g){   // 消除自身最下方 3 排;只計「非垃圾�
   if(pts)g.fx.push({t:0,life:1500,txt:'清底 3 排',sub:'+'+pts,col:'#7dffa6'});
 }
 function spTrigger(){
-  G.spPend=false;const e=1+Math.floor(Math.random()*8),r=Math.random(),self=e>=3&&e<=5;
+  G.spPend=false;const e=1+Math.floor(Math.random()*SPN),r=Math.random(),self=SPSELF(e);
   AU.play('spx');popup('特殊方塊!',SPMINE[e],'#fff36b');
-  if(self){spApply(G,e,r);addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);if(!LOC&&!AIM)vsSend({t:'fx',e,r});return;}
+  if(self){const ok=spApply(G,e,r);addSfx(G,e===7&&!ok?'目前沒有懲罰':SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);if(!LOC&&!AIM)vsSend({t:'fx',e,r});return;}
   if(LOC){const tg=PL[0]===G?PL[1]:PL[0],ok=spApply(tg,e,r);
     if(ok===false)addSfx(G,'敵Hold是空的','#c8cde0',3000);
     else{addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);addSfx(tg,SPHIT[e],'#ff7b7b',SPDUR[e]||4000,SPKEY[e]||'e'+e);}
@@ -730,7 +734,7 @@ function spTrigger(){
 }
 function spGotFx(m){   // 連線:收到對手觸發的事件
   if(!G||G.mode!=='versus'||G.state==='over')return;const e=m.e;
-  if(e>=3&&e<=5){addSfx(G,SPOPP[e],'#c8cde0',4000);return;}
+  if(SPSELF(e)){addSfx(G,SPOPP[e],'#c8cde0',4000);return;}
   const ok=spApply(G,e,m.r);AU.play('garbage');
   if(ok!==false)addSfx(G,SPHIT[e],'#ff7b7b',SPDUR[e]||4000,SPKEY[e]||'e'+e);else addSfx(G,'Hold是空的(無效)','#c8cde0',3000);
 }
@@ -741,9 +745,16 @@ function spIntroText(){
   else{h='你:'+on(S.sp);h+=VS.opSp?'<div style="color:#ff9db0;margin-top:6px;font-weight:700">⚠ 對方有開啟特殊方塊機制</div>':'<div style="color:#9aa4c8;margin-top:6px">對方沒有開啟特殊方塊機制</div>';}
   return h;
 }
-function spIntroShow(){SPW=true;$('sp-status').innerHTML=spIntroText();show('s-spintro');}
+const spOnline=()=>!LOC&&!AIM&&!!(VS&&VS.conn&&VS.open);
+function spIntroShow(){SPW=true;VS.myOk=false;VS.opOk=false;$('sp-status').innerHTML=spIntroText();const b=$('sp-ok');b.disabled=false;b.textContent='確定';show('s-spintro');}
 function spIntroRefresh(){if(SPW)$('sp-status').innerHTML=spIntroText();}
-function spIntroOk(){if(!SPW)return;SPW=false;hideAll();AU.play('start');}
+function spIntroGo(){if(!SPW)return;SPW=false;hideAll();AU.play('start');}
+function spIntroOk(){   // 線上對戰:雙方都按確定後才一起開始倒數
+  if(!SPW||VS.myOk)return;
+  if(spOnline()){VS.myOk=true;vsSend({t:'spok'});if(VS.opOk){spIntroGo();return;}const b=$('sp-ok');b.disabled=true;b.textContent='等待對方確認中…';return;}
+  spIntroGo();
+}
+function spOpOk(){VS.opOk=true;if(SPW&&VS.myOk)spIntroGo();}
 function popup(t,sub,col){G.fx.push({t:0,life:1500,txt:t,sub:sub||'',col:col||'#fff'});if(G.fx.length>4)G.fx.shift();}
 function lockPiece(){
   const p=G.cur;let tsp=0;if(p.k===3&&G.lastRot)tsp=detectT(p);
@@ -1139,7 +1150,7 @@ function drawKOBig(cx,cy,size,e){   // 被 K.O. 時蓋在場地上的大字
   const p=Math.min(1,e/260),sc=p<1?(1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2))*1:1+.04*Math.sin(e/90);
   ctx.save();ctx.translate(cx,cy);ctx.rotate(-.1);ctx.scale(sc,sc);boom(0,0,size*1.35,5,'#ff3d9a');koLetters(0,0,size*.62,'#fff36b','#7a1d5a');ctx.restore();}
 function ghostY(){let y=G.cur.y;while(!collides(G.cur,0,y-G.cur.y+1))y++;return y;}
-const bcol=k=>fxOn('black')?'#07080b':COLORS[k];
+const bcol=k=>COLORS[k];
 function drawMe(L){
   const {ox,oy,s}=L.me;ctx.save();
   if(S.shake&&(G.shake>0||G.trem>0||G.slam>0)){const kk=G.shake+(G.trem||0)*2;ctx.translate((Math.random()-.5)*kk,(Math.random()-.5)*kk+(G.slam||0));}
@@ -1444,6 +1455,7 @@ function vsData(m){
    case 'ko':if(G&&G.mode==='versus'&&G.state!=='over'){G.kos++;G.koPop=1;AU.play('kogot');if(G.kos>=KOWIN){vsSend({t:'lost'});endGame(true,'',true);}}break;
    case 'done':if(G&&G.mode==='versus'&&G.state!=='over'){G.cur=null;endGame(false,'',false,{win:false,draw:false,sub:'40 行競速 · 對手先完成 40 行'});}break;
    case 'tu':if(G)G.opTu=m;break;
+   case 'spok':spOpOk();break;
    case 'sp':VS.opSp=!!m.on;updSpNote();spIntroRefresh();break;
    case 'fx':spGotFx(m);break;
    case 'lost':if(G&&G.mode==='versus'&&G.state!=='over'){G.cur=null;endGame(false,'',true);}break;
