@@ -199,6 +199,7 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
     <div class="dcard aicard" data-lv="4"><b style="color:#ff6a5e">修羅地獄</b><small>極速出手、預判兩塊<br>專攻連消與大量垃圾行</small><em>★★★★</em></div>
   </div>
   <div class="vmsel"><div class="vmlab">遊玩模式</div><div class="vmbtns"><button data-vm="ko">K.O. 模式</button><button data-vm="sprint">40 行競速</button><button data-vm="time">限時挑戰 · 3 分鐘</button></div><small class="vmdesc"></small></div>
+  <div class="row oddrow"><label>是否開啟特殊方塊機制? (只有你能使用)<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">電腦無法使用此機制,但仍會受到你觸發的事件影響</small></label><div class="tog sptog" data-w="3"></div></div>
   <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
   <button class="btn sec" data-back style="margin-top:12px">返回</button>
 </div></div>
@@ -334,8 +335,8 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
   消行會把「垃圾行」送給對手:Double 1 行、Triple 2 行、Tetris 4 行、T-Spin Single/Double/Triple 2/4/6 行,Back-to-Back +1,Combo 與 Perfect Clear 有額外加成。送出的攻擊會先抵銷自己累積的垃圾行。先頂到天花板的人落敗。
   <h3>雙人模式的三種玩法</h3>
   本機對戰、連線對戰與對戰電腦都可以選擇:<b>K.O. 模式</b> (下方詳細規則)、<b>40 行競速</b> (不互相攻擊,先消除 40 行者獲勝)、<b>限時挑戰</b> (不互相攻擊,限時 3 分鐘,時間到分數較高者獲勝,同分為平手)。連線對戰由房主決定玩哪一種,對戰電腦由你自己選。
-  <h3>特殊方塊機制 (多人模式)</h3>
-  雙人對戰前可各自勾選「是否開啟特殊方塊機制」,每次開戰前都會先跳出說明。開啟者每降落 3 個方塊,第 4 個是閃白光的特殊方塊;它落下時剛好消行,就隨機觸發 8 種事件之一 (對方 Hold 變 S/Z、對方方塊變形、消除自己最下 3 排、20 秒直條 I 方塊、30 秒只出 I/O/T/雙格/2×4、對方方塊全黑 30 秒、對方看不到落點 30 秒、對方 15 秒不能轉向)。效果會顯示在遊戲框左側。
+  <h3>特殊方塊機制 (多人模式 / 對戰電腦)</h3>
+  雙人對戰前可各自勾選「是否開啟特殊方塊機制」,每次開戰前都會先跳出說明。開啟者每降落 3 個方塊,第 4 個是閃白光的特殊方塊;它落下時剛好消行,就隨機觸發 8 種事件之一 (對方 Hold 變 S/Z、對方方塊變形、消除自己最下 3 排、20 秒直條 I 方塊、30 秒只出 I/O/T/雙格/2×4、對方方塊全黑 30 秒、對方看不到落點 30 秒、對方 15 秒不能轉向)。效果會顯示在遊戲框左側。對戰電腦時只有你能開啟,電腦不會有特殊方塊。
   <h3>K.O. 規則</h3>
   雙人對戰與電腦對戰採 <span class="kofont">3 K.O.</span> 制:當你被垃圾行頂到天花板時,畫面會出現 <span class="kofont">K.O.</span>,對手的 <span class="kofont">K.O.</span> 數 +1,你場地下方的所有垃圾行會被清除,剩下的方塊只保留最上方 4 排,其餘全部消除,遊戲繼續。先拿下 3 個 <span class="kofont">K.O.</span> 的一方獲勝;若場上完全沒有垃圾行卻頂到天花板,則直接判對手獲勝。<br>多人對戰限時 <b>10 分鐘</b>:時間到會顯示「Times Up !」並響起 4 聲鐘聲,先比較 <span class="kofont">K.O.</span> 數,K.O. 數相同再比分數,分數高者獲勝,完全相同則平手。
   <h3>對戰電腦</h3>
@@ -410,7 +411,7 @@ const KI={'01':[[0,0],[-2,0],[1,0],[-2,-1],[1,2]],'10':[[0,0],[2,0],[-1,0],[2,1]
 const K180=[[0,0],[0,-1],[1,-1],[-1,-1],[1,0],[-1,0]];
 
 /* ================= 設定 ================= */
-const DEF={ver:2,vm:'ko',sp:false,sp1:false,sp2:false,das:167,arr:28,sdf:8,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
+const DEF={ver:2,vm:'ko',sp:false,sp1:false,sp2:false,spa:false,das:167,arr:28,sdf:8,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
  keys:{left:['ArrowLeft'],right:['ArrowRight'],soft:['ArrowDown'],hard:['Space'],cw:['ArrowUp','KeyX'],ccw:['KeyZ','ControlLeft','ControlRight'],r180:['KeyA'],hold:['KeyC','ShiftLeft','ShiftRight'],pause:['Escape','KeyP']},
  k1:{left:['KeyA'],right:['KeyD'],soft:['KeyS'],hard:['CapsLock'],cw:['KeyW'],hold:['Tab']},
  k2:{left:['Numpad4'],right:['Numpad6'],soft:['Numpad5'],hard:['ArrowDown'],cw:['Numpad8'],hold:['ArrowUp']}};
@@ -689,11 +690,12 @@ function spClearBottom(g){   // 消除自身最下方 3 排;只計「非垃圾�
 function spTrigger(){
   G.spPend=false;const e=1+Math.floor(Math.random()*8),r=Math.random(),self=e>=3&&e<=5;
   AU.play('spx');popup('特殊方塊!',SPMINE[e],'#fff36b');
-  if(self){spApply(G,e,r);addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);if(!LOC)vsSend({t:'fx',e,r});return;}
+  if(self){spApply(G,e,r);addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);if(!LOC&&!AIM)vsSend({t:'fx',e,r});return;}
   if(LOC){const tg=PL[0]===G?PL[1]:PL[0],ok=spApply(tg,e,r);
     if(ok===false)addSfx(G,'敵Hold是空的','#c8cde0',3000);
     else{addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);addSfx(tg,SPHIT[e],'#ff7b7b',SPDUR[e]||4000,SPKEY[e]||'e'+e);}
     return;}
+  if(AIM){const ok=spApply(AIG,e,r);if(ok===false)addSfx(G,'敵Hold是空的','#c8cde0',3000);else addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);return;}
   vsSend({t:'fx',e,r});addSfx(G,SPMINE[e],'#7dffa6',SPDUR[e]||4000,SPKEY[e]||'e'+e);
 }
 function spGotFx(m){   // 連線:收到對手觸發的事件
@@ -704,7 +706,8 @@ function spGotFx(m){   // 連線:收到對手觸發的事件
 }
 function spIntroText(){
   const on=v=>v?'<b style="color:#7dffa6">開啟</b>':'<b style="color:#9aa4c8">關閉</b>';let h='';
-  if(LOC){h='1P:'+on(S.sp1)+'　　2P:'+on(S.sp2);if(S.sp1||S.sp2)h+='<div style="color:#ff9db0;margin-top:6px">'+(S.sp1&&S.sp2?'雙方都有開啟特殊方塊機制':(S.sp1?'1P':'2P')+' 有開啟特殊方塊機制')+'</div>';}
+  if(AIM){h='你:'+on(S.spa)+'　　電腦:<b style="color:#9aa4c8">無法使用</b>';}
+  else if(LOC){h='1P:'+on(S.sp1)+'　　2P:'+on(S.sp2);if(S.sp1||S.sp2)h+='<div style="color:#ff9db0;margin-top:6px">'+(S.sp1&&S.sp2?'雙方都有開啟特殊方塊機制':(S.sp1?'1P':'2P')+' 有開啟特殊方塊機制')+'</div>';}
   else{h='你:'+on(S.sp);h+=VS.opSp?'<div style="color:#ff9db0;margin-top:6px;font-weight:700">⚠ 對方有開啟特殊方塊機制</div>':'<div style="color:#9aa4c8;margin-top:6px">對方沒有開啟特殊方塊機制</div>';}
   return h;
 }
@@ -867,7 +870,7 @@ function aiThink(dt){
     const pl=A.plan;
     if(pl.hold){doHold();A.cur=G.cur;A.plan=null;A.noHold=true;if(!G.cur)break;A.t+=lv.iv;continue;}
     if(pl.hard){hardDrop();break;}
-    if(pl.rots&&pl.rots.length){rotate(pl.rots.shift());}
+    if(pl.rots&&pl.rots.length){const rr0=pl.rots.shift();if(!fxOn('norot'))rotate(rr0);}
     else{const dx=pl.tx-G.cur.x;if(dx===0){hardDrop();break;}if(!move(dx>0?1:-1,true)){hardDrop();break;}}
     A.t+=lv.iv*(.85+.3*Math.random());
   }
@@ -888,7 +891,8 @@ function startAI(lv){
   HUM=mkG('versus',seed,odd);AIG=mkG('versus',seed,odd);
   AIG.held={};AIG.dasDir=0;AIG.dasT=0;AIG.arrT=0;AIG.ai={cur:null,t:0,plan:null,noHold:false};
   G=HUM;OPP={grid:'',pend:0,score:0,lines:0,ko:0,st:0,name:'電腦 · '+AI_NAMES[lv-1]};
-  held={};dasDir=0;dasT=0;arrT=0;AU.stopBGM();
+  HUM.sp=!!S.spa;   // 特殊方塊機制:只有玩家可以開,電腦不能使用
+  held={};dasDir=0;dasT=0;arrT=0;AU.stopBGM();spIntroShow();
 }
 
 /* ================= 結束 ================= */
@@ -1282,7 +1286,7 @@ document.querySelectorAll('.vmsel button').forEach(b=>b.onclick=()=>{S.vm=b.data
 if(!VMNAME[S.vm])S.vm='ko';updVM();
 
 function updSpNote(){const n=$('vs-spnote');if(n)n.style.display=VS.opSp?'block':'none';}
-document.querySelectorAll('.sptog').forEach(t=>{const keys=['sp','sp1','sp2'];const upd=()=>document.querySelectorAll('.sptog').forEach(x=>x.classList.toggle('on',!!S[keys[+x.dataset.w]]));upd();t.onclick=()=>{const k=keys[+t.dataset.w];S[k]=!S[k];upd();saveS();if(k==='sp')vsSend({t:'sp',on:!!S.sp});};});
+document.querySelectorAll('.sptog').forEach(t=>{const keys=['sp','sp1','sp2','spa'];const upd=()=>document.querySelectorAll('.sptog').forEach(x=>x.classList.toggle('on',!!S[keys[+x.dataset.w]]));upd();t.onclick=()=>{const k=keys[+t.dataset.w];S[k]=!S[k];upd();saveS();if(k==='sp')vsSend({t:'sp',on:!!S.sp});};});
 $('sp-ok').onclick=spIntroOk;
 addEventListener('keydown',e=>{if(SPW&&(e.key==='Enter'||e.code==='NumpadEnter')){e.preventDefault();spIntroOk();}},true);
   document.querySelectorAll('.oddtog').forEach(t=>{const upd=()=>document.querySelectorAll('.oddtog').forEach(x=>x.classList.toggle('on',!!S.odd));upd();t.onclick=()=>{S.odd=!S.odd;upd();saveS();};});
