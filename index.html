@@ -23,6 +23,11 @@ html,body{width:100%;height:100%;background:#05060f;overflow:hidden;font-family:
 canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(5,6,20,.55);backdrop-filter:blur(3px)}
 .screen.on{display:flex}
+/* 內容超出視窗時整頁可上下滾動 (手機 / 小視窗) */
+.screen{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:12px 0}
+.screen>*{margin-top:auto;margin-bottom:auto;flex:none}
+.panel{max-width:min(900px,96vw)}
+body.mobile .panel{max-width:calc(96vw/1.3);min-width:0}
 .panel{background:linear-gradient(160deg,rgba(24,30,66,.92),rgba(10,12,34,.94));border:1px solid rgba(120,150,255,.35);border-radius:16px;padding:28px 36px;box-shadow:0 0 40px rgba(60,100,255,.25);min-width:460px;max-width:900px}
 h1.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:96px;letter-spacing:6px;margin-bottom:8px;text-shadow:0 0 30px rgba(120,160,255,.5)}
 h1.logo span:nth-child(1){color:#ff3d4d}h1.logo span:nth-child(2){color:#ff9f1c}h1.logo span:nth-child(3){color:#ffe600}h1.logo span:nth-child(4){color:#3dff6b}h1.logo span:nth-child(5){color:#00e5ff}h1.logo span:nth-child(6){color:#b44cff}
