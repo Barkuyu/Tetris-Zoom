@@ -149,6 +149,15 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
 .vmbtns button:active{transform:translateY(4px);box-shadow:0 1px 0 #0f1226}
 .vmbtns button.on{color:#fff;background:linear-gradient(180deg,#ffd75e,#e08a1a);border-color:#fff0b0;box-shadow:0 5px 0 #8a4a05,0 8px 12px rgba(0,0,0,.5),0 0 16px rgba(255,200,80,.5);text-shadow:0 1px 2px rgba(80,30,0,.7)}
 .vmdesc{display:block;margin-top:10px;color:#a9b6e8;font-size:13px;line-height:1.5}
+
+.pcsel{margin:14px 0 4px;text-align:center}.pclab{font-size:14px;color:#9db0ee;margin-bottom:8px;font-weight:700}
+.pcbtns{display:flex;gap:10px}
+.pcbtns button{flex:1;padding:10px 10px 12px;color:#cfd8ff;background:linear-gradient(180deg,#3b4170,#222747);border:1px solid rgba(190,200,240,.4);border-top-color:rgba(255,255,255,.55);border-radius:12px;cursor:pointer;box-shadow:0 5px 0 #0f1226,0 8px 10px rgba(0,0,0,.45);transition:transform .08s,box-shadow .08s;font-family:inherit;line-height:1.45}
+.pcbtns button b{display:block;font-size:17px;margin-bottom:3px}.pcbtns button small{display:block;font-size:12px;opacity:.85}.pcbtns button em{font-style:normal;font-weight:700;color:#ffe27a}
+.pcbtns button:active{transform:translateY(4px);box-shadow:0 1px 0 #0f1226}
+.pcbtns button.on{color:#fff;background:linear-gradient(180deg,#4a62d8,#2a3a9a);border-color:#bcd0ff;box-shadow:0 5px 0 #121a52,0 8px 12px rgba(0,0,0,.5),0 0 16px rgba(110,150,255,.55)}
+.pcbtns button[data-v="o"].on{color:#3a2400;background:linear-gradient(135deg,#fff3b0,#ffd84a 30%,#d19a14 55%,#ffe586 75%,#b78207);border-color:#fff0b0;box-shadow:0 5px 0 #6a4600,0 8px 12px rgba(0,0,0,.5),0 0 18px rgba(255,205,70,.6)}
+.pcbtns button[data-v="o"].on em{color:#5a3300}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -205,7 +214,9 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
   </div>
   <div class="vmsel"><div class="vmlab">遊玩模式</div><div class="vmbtns"><button data-vm="ko">K.O. 模式</button><button data-vm="sprint">40 行競速</button><button data-vm="time">限時挑戰 · 3 分鐘</button></div><small class="vmdesc"></small></div>
   <div class="row oddrow"><label>是否開啟特殊方塊機制? (只有你能使用)<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">電腦無法使用此機制,但仍會受到你觸發的事件影響</small></label><div class="tog sptog" data-w="3"></div></div>
-  <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
+  <div class="pcsel" data-p="0"><div class="pclab">方塊種類</div><div class="pcbtns">
+    <button data-v="n"><b>正常方塊</b><small>I、O、T、S、Z、J、L 七種標準方塊<br>積分照常計算</small></button>
+    <button data-v="o"><b>奇形怪狀</b><small>每 5 個方塊插入 1 個金色金屬奇形方塊 (9 種:長 L、小 L、W、雙格、5 格直條、2×4、P、U、V)<br><em>該局積分 ×1.3 (小數進位)</em></small></button></div></div>
   <button class="btn sec" data-back style="margin-top:12px">返回</button>
 </div></div>
 
@@ -217,7 +228,9 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
     <div class="card" data-mode="ultra"><b>限時挑戰 Ultra</b><small>2 分鐘內盡可能拿高分</small><em id="best-ultra"></em></div>
     <div class="card" data-mode="endless"><b>無盡模式 Endless</b><small>沒有終點,直到頂到天花板為止</small><em id="best-endless"></em></div>
   </div>
-  <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
+  <div class="pcsel" data-p="0"><div class="pclab">方塊種類</div><div class="pcbtns">
+    <button data-v="n"><b>正常方塊</b><small>I、O、T、S、Z、J、L 七種標準方塊<br>積分照常計算</small></button>
+    <button data-v="o"><b>奇形怪狀</b><small>每 5 個方塊插入 1 個金色金屬奇形方塊 (9 種:長 L、小 L、W、雙格、5 格直條、2×4、P、U、V)<br><em>該局積分 ×1.3 (小數進位)</em></small></button></div></div>
   <div style="height:14px"></div>
   <button class="btn sec" data-back>返回</button>
 </div></div>
@@ -229,14 +242,21 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
     <div class="dcard" id="d-online"><b>連線對戰</b><small>使用 PeerJS 與其他裝置連線<br>一人建立房間,另一人輸入房號加入</small><em>電腦 / 手機皆可</em></div>
   </div>
   <div class="vmsel"><div class="vmlab">遊玩模式</div><div class="vmbtns"><button data-vm="ko">K.O. 模式</button><button data-vm="sprint">40 行競速</button><button data-vm="time">限時挑戰 · 3 分鐘</button></div><small class="vmdesc"></small></div>
-  <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
+  <div class="pcsel" data-p="1"><div class="pclab">1P 方塊種類 (本機對戰)</div><div class="pcbtns">
+    <button data-v="n"><b>正常方塊</b><small>I、O、T、S、Z、J、L 七種標準方塊<br>積分照常計算</small></button>
+    <button data-v="o"><b>奇形怪狀</b><small>每 5 個方塊插入 1 個金色金屬奇形方塊 (9 種:長 L、小 L、W、雙格、5 格直條、2×4、P、U、V)<br><em>該局積分 ×1.3 (小數進位)</em></small></button></div></div>
+  <div class="pcsel" data-p="2"><div class="pclab">2P 方塊種類 (本機對戰)</div><div class="pcbtns">
+    <button data-v="n"><b>正常方塊</b><small>I、O、T、S、Z、J、L 七種標準方塊<br>積分照常計算</small></button>
+    <button data-v="o"><b>奇形怪狀</b><small>每 5 個方塊插入 1 個金色金屬奇形方塊 (9 種:長 L、小 L、W、雙格、5 格直條、2×4、P、U、V)<br><em>該局積分 ×1.3 (小數進位)</em></small></button></div></div>
   <div class="row oddrow"><label>是否開啟特殊方塊機制? (本機對戰)<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">1P / 2P 各自決定;連線對戰請在房間內設定</small></label><div style="display:flex;gap:14px;align-items:center;justify-content:center"><span style="color:#cfd8ff;font-weight:700">1P</span><div class="tog sptog" data-w="1"></div><span style="color:#cfd8ff;font-weight:700;margin-left:10px">2P</span><div class="tog sptog" data-w="2"></div></div></div>
   <button class="btn sec" data-back style="margin-top:18px">返回</button>
 </div></div>
 
 <div class="screen" id="s-versus"><div class="panel" style="width:620px">
   <h2>雙人模式 · 線上對戰</h2>
-  <div class="row oddrow"><label>是否開啟奇形怪狀機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">打勾後,會隨機出現特殊形狀的方塊</small></label><div class="tog oddtog"></div></div>
+  <div class="pcsel" data-p="0"><div class="pclab">方塊種類</div><div class="pcbtns">
+    <button data-v="n"><b>正常方塊</b><small>I、O、T、S、Z、J、L 七種標準方塊<br>積分照常計算</small></button>
+    <button data-v="o"><b>奇形怪狀</b><small>每 5 個方塊插入 1 個金色金屬奇形方塊 (9 種:長 L、小 L、W、雙格、5 格直條、2×4、P、U、V)<br><em>該局積分 ×1.3 (小數進位)</em></small></button></div></div>
   <div class="row oddrow"><label>是否開啟特殊方塊機制?<small style="display:block;color:#8f9ccc;font-weight:400;font-size:12px">每降 3 個方塊後出現閃白光的特殊方塊,消行時可觸發隨機事件</small></label><div class="tog sptog" data-w="0"></div></div>
   <div id="vs-spnote" style="display:none;text-align:center;color:#ff9db0;font-weight:700;margin:2px 0 6px">⚠ 對方有開啟特殊方塊機制</div>
   <div id="vs-choose">
@@ -340,6 +360,8 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
   消行會把「垃圾行」送給對手:Double 1 行、Triple 2 行、Tetris 4 行、T-Spin Single/Double/Triple 2/4/6 行,Back-to-Back +1,Combo 與 Perfect Clear 有額外加成。送出的攻擊會先抵銷自己累積的垃圾行。先頂到天花板的人落敗。
   <h3>雙人模式的三種玩法</h3>
   本機對戰、連線對戰與對戰電腦都可以選擇:<b>K.O. 模式</b> (下方詳細規則)、<b>40 行競速</b> (不互相攻擊,先消除 40 行者獲勝)、<b>限時挑戰</b> (不互相攻擊,限時 3 分鐘,時間到分數較高者獲勝,同分為平手)。連線對戰由房主決定玩哪一種,對戰電腦由你自己選。
+  <h3>方塊種類:正常方塊 / 奇形怪狀</h3>
+  所有模式開局前,每位玩家各自選擇。<b>正常方塊</b>只有 I、O、T、S、Z、J、L 七種。<b>奇形怪狀</b>會在標準方塊之間,每 5 個插入 1 個金色金屬質感的奇形方塊 (9 種:長 L、小 L、W、雙格骨牌、5 格直條、2×4 大方塊、P、U、V),且該局積分 ×1.3 (小數無條件進位)。
   <h3>特殊方塊機制 (多人模式 / 對戰電腦)</h3>
   雙人對戰前可各自勾選「是否開啟特殊方塊機制」,每次開戰前都會先跳出說明。開啟者每降落 3 個方塊,第 4 個是閃白光的特殊方塊;它落下時剛好消行,就隨機觸發 8 種事件之一 (對方 Hold 變 S/Z、對方方塊變形、消除自己最下 3 排、20 秒直條 I 方塊、30 秒只出 I/O/T/雙格/2×4、對方方塊全黑 30 秒、對方看不到落點 30 秒、對方 15 秒不能轉向)。效果會顯示在遊戲框左側。對戰電腦時只有你能開啟,電腦不會有特殊方塊。
   <h3>K.O. 規則</h3>
@@ -388,7 +410,7 @@ button.btn:disabled{box-shadow:0 4px 0 #0a0d20,0 8px 10px rgba(0,0,0,.4)}
 'use strict';
 /* ================= 基本常數 ================= */
 const W=14,H=44,VIS=24,TOP=H-VIS;
-const COLORS=['','#00e5ff','#ffe600','#b44cff','#3dff6b','#ff3d4d','#3d6bff','#ff9f1c','#7b8794','#ff6ec7','#c6ff00','#00d4a6','#ff8a65','#8d6eff','#ffd54f','#4fc3f7'];
+const COLORS=['','#00e5ff','#ffe600','#b44cff','#3dff6b','#ff3d4d','#3d6bff','#ff9f1c','#7b8794','gold','gold','gold','gold','gold','gold','gold','gold','gold'];
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const rotCW=m=>{const n=m.length;return m.map((_,i)=>m.map((_,j)=>m[n-1-j][i]));};
@@ -401,14 +423,16 @@ const BASE=[null,
  [[1,0,0],[1,1,1],[0,0,0]],
  [[0,0,1],[1,1,1],[0,0,0]],
  null,   // 8 = 垃圾行
- [[0,1,1],[1,1,0],[1,0,0]],                  // 9  W 形
- [[1,0,0],[1,1,0],[1,1,0]],                  // 10 P 形
- [[1,0],[1,0]],                              // 11 雙格骨牌
- [[1,1,0,0],[1,1,0,0],[1,1,0,0],[1,1,0,0]],  // 12 2×4 大方塊
- [[1,1,0],[1,0,0],[1,1,0]],                  // 13 U 形
- [[1,1,0],[1,1,0],[1,1,0]],                  // 14 2×3 方塊
- [[1,1,1],[0,0,1],[0,0,1]]];                 // 15 V 形
-const ODD=[9,10,11,12,13,14,15];
+ [[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,1,0,0]],  // 9  長 L (5 格)
+ [[1,0],[1,1]],                              // 10 小 L (3 格)
+ [[1,0,0],[1,1,0],[0,1,1]],                  // 11 W 形 (5 格)
+ [[1,0],[1,0]],                              // 12 雙格骨牌
+ [[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0]],  // 13 5 格直條
+ [[1,1,0,0],[1,1,0,0],[1,1,0,0],[1,1,0,0]],  // 14 2×4 大方塊 (8 格)
+ [[1,0,0],[1,1,0],[1,1,0]],                  // 15 P 形 (5 格)
+ [[1,0,1],[1,1,1],[0,0,0]],                  // 16 U 形 (5 格)
+ [[1,1,1],[0,0,1],[0,0,1]]];                 // 17 V 形 (5 格)
+const ODD=[9,10,11,12,13,14,15,16,17];   // 奇形怪狀方塊 (金色金屬質感)
 const SH=BASE.map(b=>{if(!b)return null;const a=[b];for(let i=1;i<4;i++)a.push(rotCW(a[i-1]));return a;});
 /* SRS 踢牆表 (y 向上為正,使用時轉成畫面座標) */
 const KJ={'01':[[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],'10':[[0,0],[1,0],[1,-1],[0,2],[1,2]],'12':[[0,0],[1,0],[1,-1],[0,2],[1,2]],'21':[[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],'23':[[0,0],[1,0],[1,1],[0,-2],[1,-2]],'32':[[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],'30':[[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],'03':[[0,0],[1,0],[1,1],[0,-2],[1,-2]]};
@@ -416,7 +440,7 @@ const KI={'01':[[0,0],[-2,0],[1,0],[-2,-1],[1,2]],'10':[[0,0],[2,0],[-1,0],[2,1]
 const K180=[[0,0],[0,-1],[1,-1],[-1,-1],[1,0],[-1,0]];
 
 /* ================= 設定 ================= */
-const DEF={ver:2,vm:'ko',sp:false,sp1:false,sp2:false,spa:false,das:167,arr:28,sdf:8,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
+const DEF={ver:2,vm:'ko',pc:'n',pc1:'n',pc2:'n',sp:false,sp1:false,sp2:false,spa:false,das:167,arr:28,sdf:8,next:5,ghost:true,grid:true,shake:true,particles:true,voice:true,hd:'heavy',odd:false,sfx:70,bgm:45,device:'auto',tsMove:100,tsAct:100,tOp:70,swap:false,vib:true,show180:false,
  keys:{left:['ArrowLeft'],right:['ArrowRight'],soft:['ArrowDown'],hard:['Space'],cw:['ArrowUp','KeyX'],ccw:['KeyZ','ControlLeft','ControlRight'],r180:['KeyA'],hold:['KeyC','ShiftLeft','ShiftRight'],pause:['Escape','KeyP']},
  k1:{left:['KeyA'],right:['KeyD'],soft:['KeyS'],hard:['CapsLock'],cw:['KeyW'],hold:['Tab']},
  k2:{left:['Numpad4'],right:['Numpad6'],soft:['Numpad5'],hard:['ArrowDown'],cw:['Numpad8'],hold:['ArrowUp']}};
@@ -528,18 +552,19 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 const newGrid=()=>Array.from({length:H},()=>Array(W).fill(0));
 const fmtT=ms=>{const s=ms/1000,m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+(s%60).toFixed(2).padStart(5,'0');};
 
+function addS(n,g){g=g||G;g.raw=(g.raw||0)+n;g.score=g.mul?Math.floor((g.raw*13+9)/10):g.raw;}   // 奇形怪狀:積分 ×1.3,小數無條件進位
 function mkG(mode,seed,odd){
   const g={mode,grid:newGrid(),cur:null,hold:null,canHold:true,queue:[],bag:[],rng:mulberry(seed||(Math.random()*4294967296)>>>0),
    score:0,lines:0,level:1,combo:-1,b2b:false,pieces:0,time:0,state:'ready',readyT:3200,lastCd:4,gAcc:0,lockT:0,lockResets:0,lowest:0,
    lastRot:false,lastKick:0,pending:0,fx:[],parts:[],shake:0,clearRows:[],clearT:0,flash:0,sent:0,lastSend:0,lastStr:'',lastPend:-1,result:null,endTimer:0,trails:[],impacts:[],slam:0,
    cc:0,ccShow:0,ccPop:0,ccAlpha:0,trem:0,ccShk:0,kos:0,koT:0,koPop:0,koed:0,tup:false,tupT:0,opTu:null,sp:false,spN:0,spPend:false,fxT:{},sfx:[],iSince:0,morph:null};
-  g.odd=!!odd;const prev=G;G=g;fillQueue();G=prev;return g;
+  g.odd=!!odd;g.mul=!!odd;g.raw=0;g.orng=mulberry(((seed||12345)^0x5bd1e995)>>>0);const prev=G;G=g;fillQueue();G=prev;return g;
 }
 function wakeOn(){try{if(MOBILE&&navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null;});}).catch(()=>{});}catch(e){}}
 function startGame(mode,seed,odd,vm){
   if(mode==='versus')setVM(vm);
   AU.init();hideAll();LOC=false;LOCRES=null;AIM=false;AIG=HUM=null;PL=[null,null];CUR=0;wakeOn();
-  G=mkG(mode,seed,odd===undefined?!!S.odd:!!odd);
+  G=mkG(mode,seed,odd===undefined?S.pc==='o':!!odd);
   if(mode==='versus'){G.sp=!!S.sp;spIntroShow();}
   if(mode==='versus')OPP={grid:'',pend:0,score:0,lines:0,ko:0,st:0};else OPP=null;
   held={};dasDir=0;dasT=0;arrT=0;
@@ -554,7 +579,7 @@ function sw(i){
 function startLocal(){
   setVM(S.vm);AU.init();hideAll();wakeOn();LOC=true;LOCRES=null;OPP=null;AIM=false;AIG=HUM=null;
   const seed=(Math.random()*4294967296)>>>0;
-  PL=[mkG('versus',seed,!!S.odd),mkG('versus',seed,!!S.odd)];PL.forEach(p=>{p.held={};p.dasDir=0;p.dasT=0;p.arrT=0;});
+  PL=[mkG('versus',seed,S.pc1==='o'),mkG('versus',seed,S.pc2==='o')];PL.forEach(p=>{p.held={};p.dasDir=0;p.dasT=0;p.arrT=0;});
   PL[0].sp=!!S.sp1;PL[1].sp=!!S.sp2;
   CUR=0;G=PL[0];held=G.held;dasDir=0;dasT=0;arrT=0;AU.stopBGM();spIntroShow();
 }
@@ -579,8 +604,8 @@ function showResultLocal(){
   $('r-stat').innerHTML=`<div>1P 分數</div><div>${a.score}</div><div>2P 分數</div><div>${b.score}</div><div>1P 消除行數</div><div>${a.lines}</div><div>2P 消除行數</div><div>${b.lines}</div>${VM==='ko'?`<div>1P 送出垃圾行</div><div>${a.sent}</div><div>2P 送出垃圾行</div><div>${b.sent}</div>`:''}<div>對戰時間</div><div>${fmtT(a.time)}</div>`;
   $('r-msg').textContent='';$('r-again').textContent='再來一局';$('r-again').disabled=false;$('r-menu').textContent='回到主選單';show('s-result');
 }
-function fillQueue(){while(G.queue.length<8){if(!G.bag.length){G.bag=[1,2,3,4,5,6,7];for(let i=6;i>0;i--){const j=Math.floor(G.rng()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]];}}G.queue.push(G.bag.pop());G.oddN=(G.oddN||0)+1;if(G.odd&&G.oddN%5===0){let o;do{o=ODD[Math.floor(G.rng()*ODD.length)];}while(o===G.lastOdd);G.lastOdd=o;G.queue.push(o);}}}
-const FIVE=[1,2,3,11,12];
+function fillQueue(){while(G.queue.length<8){if(!G.bag.length){G.bag=[1,2,3,4,5,6,7];for(let i=6;i>0;i--){const j=Math.floor(G.rng()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]];}}G.queue.push(G.bag.pop());G.oddN=(G.oddN||0)+1;if(G.odd&&G.oddN%5===0){let o;do{o=ODD[Math.floor(G.orng()*ODD.length)];}while(o===G.lastOdd);G.lastOdd=o;G.queue.push(o);}}}
+const FIVE=[1,2,3,12,14];
 function spFive(){G.queue=G.queue.map(x=>FIVE.includes(x)?x:FIVE[Math.floor(Math.random()*FIVE.length)]);}
 function takeNext(){const k=G.queue.shift();fillQueue();if(fxOn('five')){spFive();return FIVE.includes(k)?k:FIVE[Math.floor(Math.random()*FIVE.length)];}return k;}
 const mat=p=>SH[p.k][p.r];
@@ -607,14 +632,14 @@ function afterMove(){if(onGround()){if(G.lockResets<15){G.lockT=0;G.lockResets++
 function move(dx,quiet){if(!G.cur)return false;if(collides(G.cur,dx,0)){if(!quiet)AU.play('bump');return false;}G.cur.x+=dx;G.lastRot=false;afterMove();AU.play('move');return true;}
 function rotate(d){
   const p=G.cur;if(!p)return;const snd=d===1?'rot':d===-1?'rotccw':'rot180';if(p.k===2){AU.play(snd);return;}const a=p.r,b=(a+d+4)%4;
-  const tests=d===2?K180:(p.k===1||p.k===12?KI:KJ)[''+a+b].map(t=>[t[0],-t[1]]).concat(p.k>=9?[[1,0],[-1,0],[2,0],[-2,0],[0,-1],[1,-1],[-1,-1]]:[]);
+  const tests=d===2?K180:(SH[p.k][0].length>=4?KI:KJ)[''+a+b].map(t=>[t[0],-t[1]]).concat(p.k>=9?[[1,0],[-1,0],[2,0],[-2,0],[0,-1],[1,-1],[-1,-1]]:[]);
   for(let i=0;i<tests.length;i++){const [dx,dy]=tests[i];if(!collides(p,dx,dy,b)){p.x+=dx;p.y+=dy;p.r=b;G.lastRot=true;G.lastKick=d===2?0:i;
    if(p.y>G.lowest){G.lowest=p.y;G.lockResets=0;}afterMove();AU.play(snd);return;}}
   AU.play('bump');
 }
 function softStep(){if(!collides(G.cur,0,1)){G.cur.y++;G.lastRot=false;if(G.cur.y>G.lowest){G.lowest=G.cur.y;G.lockResets=0;}return true;}return false;}
 function hardDrop(){
-  if(!G.cur)return;const start=pcells(G.cur);let n=0;while(softStep())n++;G.score+=n*2;
+  if(!G.cur)return;const start=pcells(G.cur);let n=0;while(softStep())n++;addS(n*2);
   const pw=Math.min(1,n/18),end=pcells(G.cur),col=COLORS[G.cur.k];
   const hf={light:.2,mid:.5,heavy:1}[S.hd]||1;
   G.shake=Math.max(G.shake,(14+pw*16)*hf);G.slam=Math.max(G.slam,(9+pw*13)*hf);
@@ -687,7 +712,7 @@ function spApply(g,e,r){   // 對 g 套用事件;回傳 false 代表沒有效果
 }
 function spClearBottom(g){   // 消除自身最下方 3 排;只計「非垃圾行且有方塊」的行數分數,不攻擊對方
   let n=0;for(let y=H-3;y<H;y++){const row=g.grid[y];if(!row.includes(8)&&row.some(v=>v))n++;}
-  const pts=[0,100,300,500][n]*g.level;g.score+=pts;
+  const pts=[0,100,300,500][n]*g.level;addS(pts,g);
   if(S.particles){const L=layout();for(let y=H-3;y<H;y++)for(let x=0;x<W;x++)if(g.grid[y][x]){const py=y-TOP;if(py<0)continue;for(let i=0;i<2;i++)g.parts.push({x:L.me.ox+(x+.5)*L.me.s,y:L.me.oy+(py+.5)*L.me.s,vx:(Math.random()-.5)*380,vy:(Math.random()-.9)*320,life:700+Math.random()*400,c:g.grid[y][x]===8?'#cfd8ea':COLORS[g.grid[y][x]]||'#fff'});}}
   g.grid.splice(H-3,3);for(let i=0;i<3;i++)g.grid.unshift(Array(W).fill(0));
   if(pts)g.fx.push({t:0,life:1500,txt:'清底 3 排',sub:'+'+pts,col:'#7dffa6'});
@@ -730,7 +755,7 @@ function lockPiece(){
   G.canHold=true;const n=rows.length;
   if(n===0){
     AU.play('lock');
-    if(tsp){const pts=(tsp===2?400:100)*G.level;G.score+=pts;popup((tsp===1?'MINI ':'')+'T-SPIN','+'+pts,'#d98cff');AU.play('tspin');}
+    if(tsp){const pts=(tsp===2?400:100)*G.level;addS(pts);popup((tsp===1?'MINI ':'')+'T-SPIN','+'+pts,'#d98cff');AU.play('tspin');}
     G.combo=-1;G.cc=0;applyGarbage();if(G.state!=='over'&&G.state!=='ko')spawnNext();return;
   }
   const diff=n===4||tsp>0;
@@ -742,7 +767,7 @@ function lockPiece(){
   let total=0;for(const r of G.grid)for(const v of r)if(v)total++;
   const pc=total===n*W;
   if(pc)pts+=[0,800,1200,1800,2000][n]*G.level;
-  G.score+=pts;G.lines+=n;
+  addS(pts);G.lines+=n;
   // 特效文字
   const name=(tsp?(tsp===1?'MINI ':'')+'T-SPIN ':'')+NM[n];
   popup(name,'+'+pts,tsp?'#d98cff':n===4?'#7df3ff':'#fff');
@@ -892,8 +917,8 @@ function aiTick(dt){
 function syncOPP(){const g=AIG;if(!g||!OPP)return;OPP.grid=encodeG(g);OPP.pend=g.pending;OPP.score=g.score;OPP.lines=g.lines;OPP.ko=g.kos;OPP.st=g.state==='ko'?1:0;}
 function startAI(lv){
   AU.init();hideAll();LOC=false;LOCRES=null;PL=[null,null];CUR=0;wakeOn();AIM=true;AILV=lv;AIEND=null;
-  setVM(S.vm);const seed=(Math.random()*4294967296)>>>0,odd=!!S.odd;
-  HUM=mkG('versus',seed,odd);AIG=mkG('versus',seed,odd);
+  setVM(S.vm);const seed=(Math.random()*4294967296)>>>0,odd=S.pc==='o';
+  HUM=mkG('versus',seed,odd);AIG=mkG('versus',seed,odd);AIG.mul=false;   // 電腦使用同一組方塊,但積分不加成
   AIG.held={};AIG.dasDir=0;AIG.dasT=0;AIG.arrT=0;AIG.ai={cur:null,t:0,plan:null,noHold:false};
   G=HUM;OPP={grid:'',pend:0,score:0,lines:0,ko:0,st:0,name:'電腦 · '+AI_NAMES[lv-1]};
   HUM.sp=!!S.spa;   // 特殊方塊機制:只有玩家可以開,電腦不能使用
@@ -1011,8 +1036,8 @@ function update(dt){
   // 重力
   let g=gravMs(G.ai?Math.min(G.level,AI_LV[AILV-1].maxLv):G.level);if(held.soft)g=S.sdf>=41?0:g/S.sdf;
   if(!onGround()){
-    if(g<=0.5){let n=0;while(softStep()){n++;if(held.soft)G.score++;}}
-    else{G.gAcc+=dt;let guard=0;while(G.gAcc>=g&&guard++<60&&softStep()){G.gAcc-=g;if(held.soft)G.score++;}}
+    if(g<=0.5){let n=0;while(softStep()){n++;if(held.soft)addS(1);}}
+    else{G.gAcc+=dt;let guard=0;while(G.gAcc>=g&&guard++<60&&softStep()){G.gAcc-=g;if(held.soft)addS(1);}}
   }else G.gAcc=0;
   if(G.cur){if(onGround()){G.lockT+=dt;if(G.lockT>=500)lockPiece();}else G.lockT=0;}
   if(G.mode==='versus'&&!LOC&&!AIM)sendSnap(dt);
@@ -1032,7 +1057,20 @@ function layout(){
 }
 const rr=(x,y,w,h,r)=>{ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);};
 function txt(t,x,y,size,col,al,wt){ctx.font=(wt||'700')+' '+size+'px Orbitron,"Noto Sans TC",sans-serif';ctx.fillStyle=col||'#fff';ctx.textAlign=al||'left';ctx.textBaseline='alphabetic';ctx.fillText(t,x,y);}
-function block(x,y,s,c,a){ctx.globalAlpha=a==null?1:a;ctx.fillStyle=c;ctx.fillRect(x,y,s,s);
+function goldBlock(x,y,s,a){   // 金黃色金屬黃金質感
+  ctx.globalAlpha=a==null?1:a;
+  const g=ctx.createLinearGradient(x,y,x+s,y+s);g.addColorStop(0,'#fff3b0');g.addColorStop(.22,'#ffd84a');g.addColorStop(.46,'#c98d0a');g.addColorStop(.64,'#ffe586');g.addColorStop(.86,'#b27705');g.addColorStop(1,'#704a00');
+  ctx.fillStyle=g;ctx.fillRect(x,y,s,s);
+  const b=Math.max(2,Math.round(s*.11));
+  ctx.fillStyle='rgba(255,252,225,.9)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+s,y);ctx.lineTo(x+s-b,y+b);ctx.lineTo(x+b,y+b);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,236,150,.6)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+b,y+b);ctx.lineTo(x+b,y+s-b);ctx.lineTo(x,y+s);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(95,55,0,.62)';ctx.beginPath();ctx.moveTo(x+s,y);ctx.lineTo(x+s,y+s);ctx.lineTo(x+s-b,y+s-b);ctx.lineTo(x+s-b,y+b);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(70,38,0,.75)';ctx.beginPath();ctx.moveTo(x,y+s);ctx.lineTo(x+s,y+s);ctx.lineTo(x+s-b,y+s-b);ctx.lineTo(x+b,y+s-b);ctx.closePath();ctx.fill();
+  const q=b+Math.max(1,Math.round(s*.07)),ig=ctx.createLinearGradient(x+q,y+q,x+s-q,y+s-q);ig.addColorStop(0,'#ffe68a');ig.addColorStop(.5,'#e0a31a');ig.addColorStop(1,'#fff0a8');
+  ctx.fillStyle=ig;ctx.fillRect(x+q,y+q,s-2*q,s-2*q);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.moveTo(x+q,y+q);ctx.lineTo(x+q+(s-2*q)*.55,y+q);ctx.lineTo(x+q,y+q+(s-2*q)*.55);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#4a3000';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,s-1,s-1);ctx.globalAlpha=1;}
+function block(x,y,s,c,a){if(c==='gold')return goldBlock(x,y,s,a);ctx.globalAlpha=a==null?1:a;ctx.fillStyle=c;ctx.fillRect(x,y,s,s);
   const g=ctx.createLinearGradient(x,y,x+s,y+s);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.4)');ctx.fillStyle=g;ctx.fillRect(x,y,s,s);
   ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,s-1,s-1);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.strokeRect(x+3.5,y+3.5,s-7,s-7);ctx.globalAlpha=1;}
 function fieldBase(ox,oy,s){
@@ -1129,7 +1167,7 @@ function drawMe(L){
   for(let i=0;i<nn;i++)drawMini(G.queue[i],L.next.x+nw/2,L.next.y+60+i*62,nw<120?(i===0?20:16):(i===0?24:20));
   // 統計
   const sx=L.stats.x,sy=L.stats.y;
-  const rows=[['SCORE',G.score],['LEVEL',G.level],['LINES',G.mode==='marathon'?G.lines+' / 150':(G.mode==='sprint'||(G.mode==='versus'&&VM==='sprint'))?G.lines+' / 40':G.lines],['TIME',G.mode==='ultra'?fmtT(Math.max(0,120000-G.time)):G.mode==='versus'&&VM!=='sprint'?fmtT(Math.max(0,VSLIM-G.time)):fmtT(G.time)]];
+  const rows=[[G.mul?'SCORE ×1.3':'SCORE',G.score],['LEVEL',G.level],['LINES',G.mode==='marathon'?G.lines+' / 150':(G.mode==='sprint'||(G.mode==='versus'&&VM==='sprint'))?G.lines+' / 40':G.lines],['TIME',G.mode==='ultra'?fmtT(Math.max(0,120000-G.time)):G.mode==='versus'&&VM!=='sprint'?fmtT(Math.max(0,VSLIM-G.time)):fmtT(G.time)]];
   rows.forEach((r,i)=>{txt(r[0],sx,sy+i*66,13,'#8f9ccc');{const v=String(r[1]),aw=L.me.ox-sx-12;ctx.font='700 26px Orbitron,"Noto Sans TC",sans-serif';const w=ctx.measureText(v).width;txt(v,sx,sy+i*66+30,w>aw?Math.max(12,Math.floor(26*aw/w)):26,'#fff');}});
   if(G.b2b)txt('B2B ACTIVE',sx,sy+4*66,14,'#ffd75e');
   // 特殊方塊效果列表 (左側空位)
@@ -1164,7 +1202,7 @@ function drawMe(L){
 }
 function drawOpp(L){
   const {ox,oy,s}=L.opp;fieldBase(ox,oy,s);const str=OPP.grid||'';
-  for(let r=0;r<VIS;r++)for(let c=0;c<W;c++){const v=str.charCodeAt(r*W+c)-48;if(v>0&&v<16)block(ox+c*s,oy+r*s,s,COLORS[v]);}
+  for(let r=0;r<VIS;r++)for(let c=0;c<W;c++){const v=str.charCodeAt(r*W+c)-48;if(v>0&&v<=17)block(ox+c*s,oy+r*s,s,COLORS[v]);}
   fieldFrame(ox,oy,s,'rgba(255,120,150,.85)');
   if(OPP.pend>0){const h=Math.min(OPP.pend,VIS)*s;ctx.fillStyle='#ff3d4d';ctx.fillRect(ox-14,oy+VIS*s-h,8,h);}
   txt(OPP.name||'對手',ox+W*s/2,oy-14,18,'#ff9db0','center');
@@ -1294,7 +1332,8 @@ function updSpNote(){const n=$('vs-spnote');if(n)n.style.display=VS.opSp?'block'
 document.querySelectorAll('.sptog').forEach(t=>{const keys=['sp','sp1','sp2','spa'];const upd=()=>document.querySelectorAll('.sptog').forEach(x=>x.classList.toggle('on',!!S[keys[+x.dataset.w]]));upd();t.onclick=()=>{const k=keys[+t.dataset.w];S[k]=!S[k];upd();saveS();if(k==='sp')vsSend({t:'sp',on:!!S.sp});};});
 $('sp-ok').onclick=spIntroOk;
 addEventListener('keydown',e=>{if(SPW&&(e.key==='Enter'||e.code==='NumpadEnter')){e.preventDefault();spIntroOk();}},true);
-  document.querySelectorAll('.oddtog').forEach(t=>{const upd=()=>document.querySelectorAll('.oddtog').forEach(x=>x.classList.toggle('on',!!S.odd));upd();t.onclick=()=>{S.odd=!S.odd;upd();saveS();};});
+  {const keys=['pc','pc1','pc2'];const upd=()=>document.querySelectorAll('.pcsel').forEach(b=>b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',S[keys[+b.dataset.p]]===x.dataset.v)));
+   document.querySelectorAll('.pcsel button').forEach(x=>x.onclick=()=>{S[keys[+x.parentNode.parentNode.dataset.p]]=x.dataset.v;saveS();upd();AU.play('on');});upd();}
   bindRange('tsm','tsMove',v=>v+'%');bindRange('tsa','tsAct',v=>v+'%');bindRange('top','tOp',v=>v+'%');bindTog('swap','swap');bindTog('vib','vib');bindTog('s180','show180');
   const sh=$('sel-hd');sh.value=S.hd||'heavy';sh.onchange=()=>{S.hd=sh.value;saveS();AU.play('ui');};
   const sd=$('sel-device');sd.value=S.device;sd.onchange=()=>{S.device=sd.value;saveS();applyDevice();};
@@ -1391,12 +1430,12 @@ function vsClosed(){
   else if(was){vsStatus('對手已離線','err');$('vs-start').style.display='none';}
 }
 function vsSend(m){try{if(VS.conn&&VS.conn.open)VS.conn.send(m);}catch(e){}}
-function vsStartMatch(){const seed=(Math.random()*4294967296)>>>0;vsSend({t:'start',seed,odd:!!S.odd,vm:S.vm,sp:!!S.sp});startGame('versus',seed,!!S.odd,S.vm);}
+function vsStartMatch(){const seed=(Math.random()*4294967296)>>>0;vsSend({t:'start',seed,vm:S.vm,sp:!!S.sp});startGame('versus',seed,undefined,S.vm);}
 function vsCheckRematch(){if(VS.myRe&&VS.oppRe&&VS.host){VS.myRe=VS.oppRe=false;vsStartMatch();}}
 function vsData(m){
   if(!m||!m.t)return;
   switch(m.t){
-   case 'start':VS.myRe=VS.oppRe=false;if(m.sp!==undefined&&!VS.host)VS.opSp=!!m.sp;startGame('versus',m.seed,!!m.odd,m.vm);break;
+   case 'start':VS.myRe=VS.oppRe=false;if(m.sp!==undefined&&!VS.host)VS.opSp=!!m.sp;startGame('versus',m.seed,undefined,m.vm);break;
    case 'b':if(OPP){OPP.grid=m.g;OPP.pend=m.p;OPP.score=m.s;OPP.lines=m.l;OPP.ko=m.k||0;OPP.st=m.o||0;}break;
    case 'ko':if(G&&G.mode==='versus'&&G.state!=='over'){G.kos++;G.koPop=1;AU.play('kogot');if(G.kos>=KOWIN){vsSend({t:'lost'});endGame(true,'',true);}}break;
    case 'done':if(G&&G.mode==='versus'&&G.state!=='over'){G.cur=null;endGame(false,'',false,{win:false,draw:false,sub:'40 行競速 · 對手先完成 40 行'});}break;
